@@ -2,6 +2,37 @@
 
 Application graphique moderne pour déployer des fichiers bouchons.
 
+## Migration Rust en cours
+
+Une première version Rust est disponible sur la branche `feat/rust-rewrite`. La version Python reste
+présente comme référence pendant la migration.
+
+Fonctionnalités déjà disponibles dans la version Rust :
+
+- détection du répertoire DmpConnect-JS2 sous Windows et macOS ;
+- liste et édition des fichiers du dossier `bouchons/` ;
+- sélection manuelle du répertoire DmpConnect-JS2 ;
+- déploiement transactionnel avec restauration des anciens `.do` en cas d'échec ;
+- suppression explicite des fichiers `.do` après confirmation ;
+- demande des privilèges administrateur uniquement lors d'une écriture protégée sous macOS ;
+- demande UAC ciblée sous Windows uniquement lorsqu'une opération est refusée ;
+- validation des fichiers vides, XML et JSON avant tout déploiement ;
+- identification du bouchon actif par comparaison avec la bibliothèque locale ;
+- historique automatique des 20 dernières versions et restauration de la version précédente ;
+- interface accessible basée sur `eframe`/`egui`.
+
+Le bouton `Infos JDD` et les paquets de distribution restent à finaliser.
+
+### Développement Rust
+
+Le dépôt épingle automatiquement Rust 1.95 avec `rust-toolchain.toml`.
+
+```bash
+cargo run
+cargo test
+cargo clippy --all-targets -- -D warnings
+```
+
 ## 🚀 Fonctionnalités
 
 - **Détection automatique** du dossier DmpConnect-JS2
@@ -111,6 +142,7 @@ VotreDossier/
 ### macOS
 - `~/Library/Application Support/DmpConnect-JS2`
 - `/Applications/DmpConnect-JS2`
+- `/usr/local/dmpconnectjs2` (installation standard constatée)
 - `/usr/local/DmpConnect-JS2`
 
 ## ⚠️ Notes importantes
